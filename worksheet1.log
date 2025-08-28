@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.28)  28 AUG 2025 14:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.28)  29 AUG 2025 03:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1024,11 +1024,11 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/fvm/m/n' will be
 (Font)              scaled to size 8.09995pt on input line 155.
-<Figure/verifyenv.png, id=119, 831.85782pt x 405.01312pt>
+<Figure/verifyenv.png, id=119, 830.35219pt x 394.47375pt>
 File: Figure/verifyenv.png Graphic file (type png)
 <use Figure/verifyenv.png>
 Package pdftex.def Info: Figure/verifyenv.png  used on input line 179.
-(pdftex.def)             Requested size: 338.58632pt x 164.85135pt.
+(pdftex.def)             Requested size: 338.58632pt x 160.85046pt.
 
 
 [2{C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <./Figure/verifyenv.png>]
@@ -1119,7 +1119,7 @@ See the caption package documentation for explanation.
 
 
 [10]
-runsystem(latexminted cleantemp  --timestamp 20250828143501 02769E55BEA06EE946CC42FC49303350)...disabled (restricted).
+runsystem(latexminted cleantemp  --timestamp 20250829035239 02769E55BEA06EE946CC42FC49303350)...disabled (restricted).
 
  (worksheet1.aux)
  ***********
@@ -1132,13 +1132,13 @@ Package rerunfilecheck Info: File `worksheet1.out' has not changed.
 Here is how much of TeX's memory you used:
  34516 strings out of 468134
  658226 string characters out of 5426348
- 1720896 words of memory out of 5000000
+ 1720895 words of memory out of 5000000
  62320 multiletter control sequences out of 15000+600000
  677945 words of font info for 117 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  85i,12n,93p,3294b,1433s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/bera/fvmb8a.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/bera/fvmr8a.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/bera/fvmro8a.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb>
-Output written on worksheet1.pdf (10 pages, 706105 bytes).
+Output written on worksheet1.pdf (10 pages, 726429 bytes).
 PDF statistics:
  386 PDF objects out of 1000 (max. 8388607)
  171 named destinations out of 1000 (max. 500000)

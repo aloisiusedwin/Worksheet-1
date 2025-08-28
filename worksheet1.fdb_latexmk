@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex worksheet1"] 1756366500.87615 "worksheet1.aux" "worksheet1.bbl" "worksheet1" 1756366505.01473 0
+["bibtex worksheet1"] 1756366500.87615 "worksheet1.aux" "worksheet1.bbl" "worksheet1" 1756414362.62846 0
   "./Referensi.bib" 1756302066 1766 71ab65b5c511c767235d51e709c71a42 ""
   "C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/bibtex/bst/ieeetran/IEEEtran.bst" 1440622569 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "worksheet1.aux" 1756366503 5970 2d82321f3b510dae7b56b3f1f119314c "pdflatex"
+  "worksheet1.aux" 1756414361 5970 2d82321f3b510dae7b56b3f1f119314c "pdflatex"
   (generated)
   "worksheet1.bbl"
   "worksheet1.blg"
   (rewritten before read)
-["pdflatex"] 1756366501.37749 "c:/itera/multimedia/Worksheet/Worksheet 1/Worksheet 1/worksheet1.tex" "worksheet1.pdf" "worksheet1" 1756366505.01531 0
+["pdflatex"] 1756414359.30435 "c:/itera/multimedia/Worksheet/Worksheet 1/Worksheet 1/worksheet1.tex" "worksheet1.pdf" "worksheet1" 1756414362.629 0
   "C:/Users/Aloisius Edwin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1756303132 82739 f5083eb4fb4187cbf3070fd6dc48a16f ""
   "C:/Users/Aloisius Edwin/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1756355449 13261687 6779e08a624c5d3bd11b456e6a208850 ""
   "C:/Users/Aloisius Edwin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -257,12 +257,12 @@
   "Figure/installgeneral.png" 1756360744 109603 db45f7f7bc63c19d18e1b364f3fa8636 ""
   "Figure/installimage.png" 1756360175 147991 f5164e709c9276f9388527e6924c751c ""
   "Figure/installvideo.png" 1756360534 98565 248a7d6e76944f42ce3872ba491255a7 ""
-  "Figure/verifyenv.png" 1756359326 108160 554293a39414c6c14c2ed5939b75e0a6 ""
-  "c:/itera/multimedia/Worksheet/Worksheet 1/Worksheet 1/worksheet1.tex" 1756366496 17821 609f958715d0a8d1fe694cd901befd9b ""
-  "worksheet1.aux" 1756366503 5970 2d82321f3b510dae7b56b3f1f119314c "pdflatex"
+  "Figure/verifyenv.png" 1756414294 142229 bbe677a86f98b2067fe874309b00ac00 ""
+  "c:/itera/multimedia/Worksheet/Worksheet 1/Worksheet 1/worksheet1.tex" 1756414358 17833 be83cc65224ba0dab4d22196fa409559 ""
+  "worksheet1.aux" 1756414361 5970 2d82321f3b510dae7b56b3f1f119314c "pdflatex"
   "worksheet1.bbl" 1756366501 901 628a2a8c68e066122d1514411e0b8455 "bibtex worksheet1"
-  "worksheet1.out" 1756366503 4298 e94abcd39dcbca0dd1e74e875bd22346 "pdflatex"
-  "worksheet1.tex" 1756366496 17821 609f958715d0a8d1fe694cd901befd9b ""
+  "worksheet1.out" 1756414361 4298 e94abcd39dcbca0dd1e74e875bd22346 "pdflatex"
+  "worksheet1.tex" 1756414358 17833 be83cc65224ba0dab4d22196fa409559 ""
   (generated)
   "worksheet1.aux"
   "worksheet1.log"
