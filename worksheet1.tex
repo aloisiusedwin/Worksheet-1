@@ -402,28 +402,238 @@ pip install numpy pandas jupyter
 Buat file Python sederhana untuk menguji semua library yang telah diinstall:
 \begin{lstlisting}[language=Python, caption= Uji library multimedia]
 import importlib
+from pathlib import Path
 
-def test_libraries(requirements_file="requirements.txt"):
-    with open(requirements_file, "r") as f:
-        lines = f.readlines()
+EXPLICIT_MAP = {
+    "anyio": ["anyio"],
+    "argon2-cffi": ["argon2"],
+    "argon2-cffi-bindings": ["argon2"],
+    "arrow": ["arrow"],
+    "asttokens": ["asttokens"],
+    "async-lru": ["async_lru"],
+    "attrs": ["attrs"],
+    "audioop-lts": ["audioop_lts", "audioop"],
+    "audioread": ["audioread"],
+    "babel": ["babel"],
+    "beautifulsoup4": ["bs4"],
+    "bleach": ["bleach"],
+    "certifi": ["certifi"],
+    "cffi": ["cffi"],
+    "charset-normalizer": ["charset_normalizer"],
+    "colorama": ["colorama"],
+    "comm": ["comm"],
+    "contourpy": ["contourpy"],
+    "cycler": ["cycler"],
+    "debugpy": ["debugpy"],
+    "decorator": ["decorator"],
+    "defusedxml": ["defusedxml"],
+    "executing": ["executing"],
+    "fastjsonschema": ["fastjsonschema"],
+    "fonttools": ["fontTools"],
+    "fqdn": ["fqdn"],
+    "h11": ["h11"],
+    "httpcore": ["httpcore"],
+    "httpx": ["httpx"],
+    "idna": ["idna"],
+    "imageio": ["imageio"],
+    "imageio-ffmpeg": ["imageio_ffmpeg"],
+    "ipykernel": ["ipykernel"],
+    "ipython": ["IPython"],
+    "ipython_pygments_lexers": ["ipython_pygments_lexers"],
+    "ipywidgets": ["ipywidgets"],
+    "isoduration": ["isoduration"],
+    "jedi": ["jedi"],
+    "Jinja2": ["jinja2"],
+    "joblib": ["joblib"],
+    "json5": ["json5"],
+    "jsonpointer": ["jsonpointer"],
+    "jsonschema": ["jsonschema"],
+    "jsonschema-specifications": ["jsonschema_specifications"],
+    "jupyter": ["jupyter"],
+    "jupyter-console": ["jupyter_console"],
+    "jupyter-events": ["jupyter_events"],
+    "jupyter-lsp": ["jupyter_lsp"],
+    "jupyter_client": ["jupyter_client"],
+    "jupyter_core": ["jupyter_core"],
+    "jupyter_server": ["jupyter_server"],
+    "jupyter_server_terminals": ["jupyter_server_terminals"],
+    "jupyterlab": ["jupyterlab"],
+    "jupyterlab_pygments": ["jupyterlab_pygments"],
+    "jupyterlab_server": ["jupyterlab_server"],
+    "jupyterlab_widgets": ["jupyterlab_widgets"],
+    "kiwisolver": ["kiwisolver"],
+    "lark": ["lark"],
+    "lazy_loader": ["lazy_loader"],
+    "librosa": ["librosa"],
+    "llvmlite": ["llvmlite"],
+    "MarkupSafe": ["markupsafe"],
+    "matplotlib": ["matplotlib"],
+    "matplotlib-inline": ["matplotlib_inline"],
+    "mistune": ["mistune"],
+    "moviepy": ["moviepy"],
+    "msgpack": ["msgpack"],
+    "nbclient": ["nbclient"],
+    "nbconvert": ["nbconvert"],
+    "nbformat": ["nbformat"],
+    "nest-asyncio": ["nest_asyncio"],
+    "networkx": ["networkx"],
+    "notebook": ["notebook"],
+    "notebook_shim": ["notebook_shim"],
+    "numba": ["numba"],
+    "numpy": ["numpy"],
+    "opencv-python": ["cv2"],
+    "packaging": ["packaging"],
+    "pandas": ["pandas"],
+    "pandocfilters": ["pandocfilters"],
+    "parso": ["parso"],
+    "pillow": ["PIL"],
+    "platformdirs": ["platformdirs"],
+    "pooch": ["pooch"],
+    "proglog": ["proglog"],
+    "prometheus_client": ["prometheus_client"],
+    "prompt_toolkit": ["prompt_toolkit"],
+    "psutil": ["psutil"],
+    "pure_eval": ["pure_eval"],
+    "pycparser": ["pycparser"],
+    "Pygments": ["pygments"],
+    "pyparsing": ["pyparsing"],
+    "python-dateutil": ["dateutil"],
+    "python-dotenv": ["dotenv"],
+    "python-json-logger": ["pythonjsonlogger"],
+    "pytz": ["pytz"],
+    "pywin32": ["win32api", "win32com"],
+    "pywinpty": ["pywinpty"],
+    "PyYAML": ["yaml"],
+    "pyzmq": ["zmq"],
+    "referencing": ["referencing"],
+    "requests": ["requests"],
+    "rfc3339-validator": ["rfc3339_validator"],
+    "rfc3986-validator": ["rfc3986_validator"],
+    "rfc3987-syntax": ["rfc3987_syntax"],
+    "rpds-py": ["rpds"],
+    "scikit-image": ["skimage"],
+    "scikit-learn": ["sklearn"],
+    "scipy": ["scipy"],
+    "Send2Trash": ["send2trash"],
+    "setuptools": ["setuptools"],
+    "six": ["six"],
+    "sniffio": ["sniffio"],
+    "soundfile": ["soundfile"],
+    "soupsieve": ["soupsieve"],
+    "soxr": ["soxr"],
+    "stack-data": ["stack_data"],
+    "standard-aifc": ["standard_aifc"],
+    "standard-chunk": ["standard_chunk"],
+    "standard-sunau": ["standard_sunau"],
+    "terminado": ["terminado"],
+    "threadpoolctl": ["threadpoolctl"],
+    "tifffile": ["tifffile"],
+    "tinycss2": ["tinycss2"],
+    "tornado": ["tornado"],
+    "tqdm": ["tqdm"],
+    "traitlets": ["traitlets"],
+    "types-python-dateutil": ["types_python_dateutil"],
+    "typing_extensions": ["typing_extensions"],
+    "tzdata": ["tzdata"],
+    "uri-template": ["uri_template"],
+    "urllib3": ["urllib3"],
+    "uv": ["uv"],
+    "wcwidth": ["wcwidth"],
+    "webcolors": ["webcolors"],
+    "webencodings": ["webencodings"],
+    "websocket-client": ["websocket"],
+    "widgetsnbextension": ["widgetsnbextension"],
+}
 
-    # ambil nama library tanpa versi
-    libs = [line.strip().split("==")[0] for line in lines if line.strip() and not line.startswith("#")]
+def parse_requirements(path: str):
+    pkgs = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        # dukung format nama==versi atau nama>=versi dll
+        for sep in ["==", ">=", "<=", "~=", ">", "<", "!="]:
+            if sep in s:
+                s = s.split(sep, 1)[0].strip()
+                break
+        pkgs.append(s)
+    return pkgs
 
-    for lib in libs:
+def candidates_for(pkg: str):
+    if pkg in EXPLICIT_MAP:
+        base = EXPLICIT_MAP[pkg][0]
+        alts = EXPLICIT_MAP[pkg][1:]
+    else:
+        base = pkg.replace("-", "_")
+        alts = []
+
+    extras = []
+    COMMON = {
+        "pyyaml": "yaml",
+        "pillow": "PIL",
+        "opencv_python": "cv2",
+        "beautifulsoup4": "bs4",
+        "scikit_learn": "sklearn",
+        "scikit_image": "skimage",
+        "python_dateutil": "dateutil",
+        "python_dotenv": "dotenv",
+        "fonttools": "fontTools",
+    }
+    if base in COMMON:
+        extras.append(COMMON[base])
+
+    seen = set()
+    cand = [base] + alts + extras
+    out = []
+    for c in cand:
+        if c and c not in seen:
+            out.append(c)
+            seen.add(c)
+    return out
+
+def try_import(modnames):
+    for m in modnames:
         try:
-            importlib.import_module(lib)
-            print(f"[OK]   {lib} berhasil diimport")
+            importlib.import_module(m)
+            return m, None
         except Exception as e:
-            print(f"[FAIL] {lib} gagal diimport -> {e}")
+            last_err = e
+    return None, last_err
+
+def main(requirements_file="requirements.txt"):
+    pkgs = parse_requirements(requirements_file)
+    ok = 0
+    fail = 0
+    print(f"Memeriksa {len(pkgs)} paket dari {requirements_file}\n")
+    for pkg in pkgs:
+        cand = candidates_for(pkg)
+        imported_as, err = try_import(cand)
+        if imported_as:
+            ok += 1
+            print(f"[OK]   {pkg} -> import '{imported_as}'")
+        else:
+            fail += 1
+            print(f"[FAIL] {pkg} -> tidak bisa diimport")
+            print(f"       kandidat dicoba: {cand}")
+            print(f"       error terakhir : {err}\n")
+
+    print("\nRingkasan")
+    print(f"Berhasil  : {ok}")
+    print(f"Gagal     : {fail}")
+    print(f"Total     : {len(pkgs)}")
 
 if __name__ == "__main__":
-    test_libraries("requirements.txt")
+    main("requirements.txt")
+
 
 \end{lstlisting}
 
 \textbf{Jalankan script dan dokumentasikan hasilnya:}
-
+\begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.5\textwidth]{Figure/verifylib.png}
+        \caption{Output dan Verifikasi Library}
+\end{figure}
 \subsection{Bagian 4: Simple Test dengan Sample Code}
 Buat dan jalankan contoh sederhana untuk setiap kategori multimedia:
 
@@ -503,18 +713,36 @@ print(f"Image dtype: {image.dtype}")
 \textbf{Copy-paste output lengkap dari script \texttt{test\_multimedia.py} di sini:}
 
 \begin{lstlisting}[caption=Output verifikasi instalasi]
-[PASTE OUTPUT DI SINI]
+[Generated 2s sine wave at 440Hz
+Sample rate: 44100Hz
+Total samples: 88200
+Created test image: 400x300 pixels
+Image shape: (300, 400, 3)
+Image dtype: uint8]
 \end{lstlisting}
 
 \subsection{Screenshot Hasil Test}
 \textbf{Sisipkan screenshot atau gambar hasil dari:}
 \begin{itemize}
     \item Terminal/command prompt yang menunjukkan environment aktif
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.5\textwidth]{Figure/envactive.png}
+        \caption{Output Installasi dan Verifikasi Environment}
+    \end{figure}
     \item Output dari script test audio (sine wave plot)
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.5\textwidth]{Figure/sine_wave_test.png}
+        \caption{Output Script Test Audio}
+    \end{figure}
     \item Output dari script test image (RGB stripes dengan circle)
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.5\textwidth]{Figure/test_image.png}
+        \caption{Output Script Test Image}
+    \end{figure}
 \end{itemize}
-
-\textit{Gunakan perintah \textbackslash\texttt{includegraphics} untuk menyisipkan gambar}
 
 \subsection{Analisis dan Refleksi}
 \textbf{Jawab pertanyaan berikut:}
@@ -522,45 +750,59 @@ print(f"Image dtype: {image.dtype}")
 \begin{enumerate}
     \item \textbf{Mengapa penting menggunakan environment terpisah untuk project multimedia?}
     
-    \textit{[Jawaban Anda di sini]}
+    \textit{Karena biasanya project multimedia memerlukan banyak library besar. Pengunaan environment terpisah dapat mencegah konflik antarproject misalnya memiliki versi library yang berbeda. Project yang dikerjakan juga tidak akan rusak atau merusak projek lain karena bisa dimodifikasi tanpa memengaruhi OS atau environment lain. Selain itu projek akan tetap konsisten saat dibuka di mana saja dengan requirements atau uv.lock yang sudah di-export.}
     
     \item \textbf{Apa perbedaan utama antara conda, venv, dan uv? Mengapa Anda memilih tool yang Anda gunakan?}
     
-    \textit{[Jawaban Anda di sini]}
-    
+    \textit{Perbedaan utama:}
+    \begin{itemize}
+        \item \textbf{conda:} Install library dan yang berkaitan dengan data science dan ML lebih mudah karena banyak prebuilt. Bisa dipakai untuk dependency yang bukan python. Ukuran environmentnya lebih besar dan perlu menginstall miniconda atau anaconda.
+        \item \textbf{venv:} Bawaan Python, ringan, hanya buat isolasi environment. Dependency dikelola dengan pip, tidak ada lockfile dan proses instalasi biasanya lebih lama dibanding uv.
+        \item \textbf{uv:} Mirip venv tapi lebih cepat karena menggunakan caching. Ada lockfile untuk reproducibility. Ukuran environmentnya juga lebih kecil dibanding conda.
+    \end{itemize}
+    \textit{Saya memilih menggunakan tool uv karena ringan dan cepat dalam instalasi library. Selain itu uv juga bisa membuat lockfile, jadi project yang dibuat bisa direproduksi di mana saja.}
+
     \item \textbf{Library mana yang paling sulit diinstall dan mengapa?}
     
-    \textit{[Jawaban Anda di sini]}
+    \textit{Menurut saya library conda, walaupun tidak saya gunakan, conda mungkin yang paling sulit karena ukurannya besar sehingga butuh waktu lama dan koneksi yang stabil. Selain itu conda juga perlu menginstall miniconda atau anaconda terlebih dahulu.}
     
     \item \textbf{Bagaimana cara mengatasi masalah dependency conflict jika terjadi?}
     
-    \textit{[Jawaban Anda di sini]}
+    \textit{Saat terjadi dependency conflict, saya biasanya akan melakukan dua opsi. Salah satu opsi adalah membuat environment baru dan menginstall ulang library yang diperlukan. Tapi sebelum melakukan hal itu, saya akan mencoba opsi lain yaitu mencoba fix error yang muncul, disitu biasanya dituliskan library mana yang conflict dan versinya. Saya akan menyesuaikan versi library tersebut agar sesuai dengan requirement project.}
     
     \item \textbf{Jelaskan fungsi dari masing-masing library yang berhasil Anda install!}
     
-    \textit{[Jawaban Anda di sini]}
+    \textit{Penjelasan fungsi library:}
+    \begin{itemize}
+        \item \textbf{librosa:} Library untuk analisis dan pemrosesan audio, seperti ekstraksi fitur audio.
+        \item \textbf{soundfile:} Library untuk membaca dan menulis file audio dalam berbagai format.
+        \item \textbf{scipy:} Library untuk komputasi ilmiah, termasuk pemrosesan sinyal.
+        \item \textbf{opencv-python:} Library untuk pemrosesan gambar dan video.
+        \item \textbf{pillow:} Library untuk manipulasi gambar.
+        \item \textbf{scikit-image:} Library untuk pemrosesan gambar.
+        \item \textbf{matplotlib:} Library untuk visualisasi data, termasuk plotting grafik.
+        \item \textbf{moviepy:} Library untuk pengeditan video.
+        \item \textbf{numpy:} Library untuk komputasi numerik.
+        \item \textbf{pandas:} Library untuk manipulasi dan analisis data.
+        \item \textbf{jupyter:} Alat untuk membuat dan berbagi dokumen yang berisi kode, visualisasi, dan teks.
+    \end{itemize}
 \end{enumerate}
 
 \subsection{Troubleshooting}
 \textbf{Dokumentasikan masalah yang Anda hadapi (jika ada) dan cara mengatasinya:}
 
 \begin{itemize}
-    \item \textbf{Masalah 1:} \textit{[Deskripsi masalah]}
+    \item \textbf{Masalah 1:} \textit{syntax error saat menjalankan which python}
     
-    \textbf{Solusi:} \textit{[Cara mengatasi]}
+    \textbf{Solusi:} \textit{Baca output errornya, ternyata syntax yang digunakan salah. Lalu saya tanyakan error tersebut di ChatGPT dan mendapatkan solusi kalau which hanya digunakan di linux/mac. Di windows harus menggunakan perintah "where python". Setelah itu saya coba lagi dengan perintah baru dan berhasil.}
     
-    \item \textbf{Masalah 2:} \textit{[Deskripsi masalah]}
+    \item \textbf{Masalah 2:} \textit{Banyak library yang tidak terdeteksi padahal sudah diinstal}
     
-    \textbf{Solusi:} \textit{[Cara mengatasi]}
+    \textbf{Solusi:} \textit{Karena ada beberapa library yang nama importnya beda dengan nama di requrements.txt, saya buat mapping dengan bantuan ChatGPT. Setelah itu saya coba lagi dan library yang tidak terdeteksi tadi banyak yang sudah terdeteksi.}
 \end{itemize}
 
 \section{Export Environment untuk Reproduksi}
 Sebagai langkah terakhir, export environment Anda agar dapat direproduksi:
-
-\subsection{Untuk Conda}
-\begin{lstlisting}[language=bash, caption=Export conda environment]
-conda env export > environment.yml
-\end{lstlisting}
 
 \subsection{Untuk venv/uv}
 \begin{lstlisting}[language=bash, caption=Export pip requirements]
@@ -570,7 +812,145 @@ pip freeze > requirements.txt
 \textbf{Copy-paste isi file environment.yml atau requirements.txt di sini:}
 
 \begin{lstlisting}[caption=Environment/Requirements file]
-[PASTE ISI FILE DI SINI]
+[anyio==4.10.0
+argon2-cffi==25.1.0
+argon2-cffi-bindings==25.1.0
+arrow==1.3.0
+asttokens==3.0.0
+async-lru==2.0.5
+attrs==25.3.0
+audioop-lts==0.2.2
+audioread==3.0.1
+babel==2.17.0
+beautifulsoup4==4.13.5
+bleach==6.2.0
+certifi==2025.8.3
+cffi==1.17.1
+charset-normalizer==3.4.3
+colorama==0.4.6
+comm==0.2.3
+contourpy==1.3.3
+cycler==0.12.1
+debugpy==1.8.16
+decorator==5.2.1
+defusedxml==0.7.1
+executing==2.2.0
+fastjsonschema==2.21.2
+fonttools==4.59.2
+fqdn==1.5.1
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.10
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+ipykernel==6.30.1
+ipython==9.4.0
+ipython_pygments_lexers==1.1.1
+ipywidgets==8.1.7
+isoduration==20.11.0
+jedi==0.19.2
+Jinja2==3.1.6
+joblib==1.5.2
+json5==0.12.1
+jsonpointer==3.0.0
+jsonschema==4.25.1
+jsonschema-specifications==2025.4.1
+jupyter==1.1.1
+jupyter-console==6.6.3
+jupyter-events==0.12.0
+jupyter-lsp==2.3.0
+jupyter_client==8.6.3
+jupyter_core==5.8.1
+jupyter_server==2.17.0
+jupyter_server_terminals==0.5.3
+jupyterlab==4.4.6
+jupyterlab_pygments==0.3.0
+jupyterlab_server==2.27.3
+jupyterlab_widgets==3.0.15
+kiwisolver==1.4.9
+lark==1.2.2
+lazy_loader==0.4
+librosa==0.11.0
+llvmlite==0.44.0
+MarkupSafe==3.0.2
+matplotlib==3.10.5
+matplotlib-inline==0.1.7
+mistune==3.1.3
+moviepy==2.2.1
+msgpack==1.1.1
+nbclient==0.10.2
+nbconvert==7.16.6
+nbformat==5.10.4
+nest-asyncio==1.6.0
+networkx==3.5
+notebook==7.4.5
+notebook_shim==0.2.4
+numba==0.61.2
+numpy==2.2.6
+opencv-python==4.12.0.88
+packaging==25.0
+pandas==2.3.2
+pandocfilters==1.5.1
+parso==0.8.5
+pillow==11.3.0
+platformdirs==4.4.0
+pooch==1.8.2
+proglog==0.1.12
+prometheus_client==0.22.1
+prompt_toolkit==3.0.52
+psutil==7.0.0
+pure_eval==0.2.3
+pycparser==2.22
+Pygments==2.19.2
+pyparsing==3.2.3
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.1
+python-json-logger==3.3.0
+pytz==2025.2
+pywin32==311
+pywinpty==3.0.0
+PyYAML==6.0.2
+pyzmq==27.0.2
+referencing==0.36.2
+requests==2.32.5
+rfc3339-validator==0.1.4
+rfc3986-validator==0.1.1
+rfc3987-syntax==1.1.0
+rpds-py==0.27.1
+scikit-image==0.25.2
+scikit-learn==1.7.1
+scipy==1.16.1
+Send2Trash==1.8.3
+setuptools==80.9.0
+six==1.17.0
+sniffio==1.3.1
+soundfile==0.13.1
+soupsieve==2.8
+soxr==0.5.0.post1
+stack-data==0.6.3
+standard-aifc==3.13.0
+standard-chunk==3.13.0
+standard-sunau==3.13.0
+terminado==0.18.1
+threadpoolctl==3.6.0
+tifffile==2025.8.28
+tinycss2==1.4.0
+tornado==6.5.2
+tqdm==4.67.1
+traitlets==5.14.3
+types-python-dateutil==2.9.0.20250822
+typing_extensions==4.15.0
+tzdata==2025.2
+uri-template==1.3.0
+urllib3==2.5.0
+uv==0.8.13
+wcwidth==0.2.13
+webcolors==24.11.1
+webencodings==0.5.1
+websocket-client==1.8.0
+widgetsnbextension==4.0.14
+]
 \end{lstlisting}
 
 \section{Kesimpulan}
@@ -581,12 +961,17 @@ pip freeze > requirements.txt
     \item Saran untuk mahasiswa lain yang akan melakukan setup serupa
 \end{itemize}
 
-\textit{[Kesimpulan Anda di sini]}
+\textit{Penginstallan environment python untuk multimedia ini berjalan dengan baik. Saya memilih uv karena ringan dan cepat dalam pemakaiannya. Untuk persiapan project multimedia selanjutnya sudah cukup dengan mengaktifkan environment yang sudah dibuat dan menginstall library yang diperlukan. Saran untuk mahasiswa lain adalah membaca dokumentasi dari tool yang digunakan agar lebih memahami cara kerjanya. Selain itu, selalu buat backup dari environment atau requirements file agar project bisa direproduksi di kedepannya.}
 
 \section{Referensi}
-Sertakan referensi yang Anda gunakan selama proses setup dan troubleshooting.
+\begin{itemize}
+\item \href{https://docs.astral.sh/uv/}{UV Documentation}
+\item \href{https://latex-tutorial.com/tutorials/}{LaTeX Tutorial}
+\item \href{https://chatgpt.com/share/68b155ac-4d74-8001-84ef-ed635bc40ee3}{Bantuan ChatGPT}
+\end{itemize}
 
-\newpage
-\bibliographystyle{IEEEtran}
-\bibliography{Referensi}
+\section{Lampiran}
+\begin{itemize}
+    \item \href{https://github.com/aloisiusedwin/Worksheet-1}{Link GitHub Repository Worksheet 1}
+\end{itemize}
 \end{document}

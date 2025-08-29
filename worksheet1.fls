@@ -473,17 +473,39 @@ INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\tex\latex\bera\ts1fv
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\tex\latex\bera\ts1fvm.fd
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\tex\latex\bera\ts1fvm.fd
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\bera\fvmr8c.tfm
+INPUT .\Figure\verifylib.png
+INPUT .\Figure\verifylib.png
+INPUT .\Figure\verifylib.png
+INPUT .\Figure\verifylib.png
+INPUT .\Figure\verifylib.png
+INPUT .\Figure\verifylib.png
+INPUT .\Figure\verifylib.png
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\vf\public\bera\fvmr8c.vf
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\bera\fvmb8t.tfm
-INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
-INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\bera\fvmro8t.tfm
+INPUT .\Figure\envactive.png
+INPUT .\Figure\envactive.png
+INPUT .\Figure\envactive.png
+INPUT .\Figure\envactive.png
+INPUT .\Figure\envactive.png
+INPUT .\Figure\envactive.png
+INPUT .\Figure\envactive.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\sine_wave_test.png
+INPUT .\Figure\test_image.png
+INPUT .\Figure\test_image.png
+INPUT .\Figure\test_image.png
+INPUT .\Figure\test_image.png
+INPUT .\Figure\test_image.png
+INPUT .\Figure\test_image.png
+INPUT .\Figure\test_image.png
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\vf\public\bera\fvmb8t.vf
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\bera\fvmb8r.tfm
-INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\vf\public\bera\fvmro8t.vf
-INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\bera\fvmro8r.tfm
-INPUT .\worksheet1.bbl
-INPUT .\worksheet1.bbl
-INPUT worksheet1.bbl
+INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
 INPUT worksheet1.aux
 INPUT .\worksheet1.out
 INPUT .\worksheet1.out
@@ -491,8 +513,6 @@ INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\bera\fvm
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\bera\fvmb8a.pfb
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\bera\fvmr8a.pfb
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\bera\fvmr8a.pfb
-INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\bera\fvmro8a.pfb
-INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\bera\fvmro8a.pfb
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx10.pfb
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx10.pfb
 INPUT C:\Users\Aloisius Edwin\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmbx12.pfb
